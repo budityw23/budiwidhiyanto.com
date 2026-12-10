@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case study: An AI morning briefing for 43 health centers · Budi Widhiyanto</title>
+  <meta name="description" content="How I architected an LLM-powered daily briefing for primary health centers in Indonesia, running for cents per day.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="wrap nav">
+    <a class="brand" href="../index.html"><span class="brand-mark">BW</span>Budi Widhiyanto</a>
+    <button class="nav-toggle" aria-label="Menu">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html#use-cases">Use cases</a>
+      <a href="../index.html#case-studies">Case studies</a>
+      <a href="../index.html#writing">Writing</a>
+      <a class="btn btn-primary btn-sm" href="../index.html#contact">Get in touch</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="cs-hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../index.html#case-studies">Case studies</a> / Clinical AI</div>
+      <span class="eyebrow">Clinical AI · Automation</span>
+      <h1>An AI morning briefing for 43 health centers</h1>
+      <p class="lead">Puskesmas teams start the day busy, and nobody has time to open five dashboards. I architected an automated briefing that summarizes what needs attention today, using an LLM on top of the platform's data.</p>
+
+      <figure class="ill wide cs-ill" data-label="images/case-morning-briefing.webp"><img src="../images/case-morning-briefing.webp" alt="" onerror="this.remove()"></figure>
+
+      <dl class="meta-panel">
+        <div><dt>Client</dt><dd>OUCRU Indonesia · SPHERES</dd></div>
+        <div><dt>Industry</dt><dd>Primary care</dd></div>
+        <div><dt>Country</dt><dd>Indonesia</dd></div>
+        <div><dt>Project type</dt><dd>LLM-powered automation</dd></div>
+        <div><dt>My role</dt><dd>Architect and development lead</dd></div>
+        <div><dt>Status</dt><dd>In production in two districts</dd></div>
+      </dl>
+
+      <div class="results">
+        <div class="result"><b>43</b><span>facility heads briefed before 07:00 (23 Purbalingga, 20 Lombok Barat)</span></div>
+        <div class="result"><b>~$0.14</b><span>per day for 24 puskesmas in the first version</span></div>
+        <div class="result"><b>In-country</b><span>LLM hosting after migration, for data residency</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-section">
+    <div class="wrap prose">
+      <span class="eyebrow">The challenge</span>
+      <h2>Data exists, attention doesn't</h2>
+      <p>The data was already in dashboards, but health workers rarely had time to check them. Important signals, such as patients due for follow-up or gaps in reporting, were easy to miss.</p>
+      <p>The solution had to be cheap enough to run every day across dozens of centers, and simple enough that staff would actually read it.</p>
+    </div>
+  </section>
+
+  <section class="cs-section">
+    <div class="wrap prose">
+      <span class="eyebrow">What I built</span>
+      <h2>Approach</h2>
+      <ol>
+        <li><b>Capture.</b> A scheduled Playwright job opens each facility's existing dashboard, so no new data integration was needed.</li>
+        <li><b>Read and summarize.</b> Gemini Vision reads the dashboard and writes a short briefing in plain language, focused on what changed and what to act on.</li>
+        <li><b>Deliver on WhatsApp before 07:00.</b> Each of the 43 facility heads gets the summary where they already are, ready for the morning meeting.</li>
+        <li><b>Move the model in-country.</b> When the program asked for data to stay in Indonesia, we migrated the LLM to an Indonesia-hosted provider in weeks, thanks to a provider-agnostic interface with fixed prompts and output checks.</li>
+      </ol>
+      <div class="stack-list">
+        <span class="tag">Python</span><span class="tag">Playwright</span><span class="tag">Gemini Vision</span><span class="tag">WhatsApp</span><span class="tag">Indonesia-hosted LLM</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-section">
+    <div class="wrap prose">
+      <span class="eyebrow">Outcome</span>
+      <h2>A daily habit, for cents</h2>
+      <p>The briefing now runs every morning for 43 puskesmas across two districts. Running costs stayed tiny, around $0.14 a day for 24 centers in the first version, which makes it easy to justify scaling.</p>
+    </div>
+  </section>
+
+  <section class="cs-section">
+    <div class="wrap prose">
+      <span class="eyebrow">What I learned</span>
+      <h2>Lessons</h2>
+      <ul>
+        <li><b>Meet users where they already are.</b> A short message beats another dashboard.</li>
+        <li><b>Keep the model swappable.</b> Data residency rules can change, so the LLM should be a replaceable component, not the core of the design.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cs-section">
+    <div class="wrap">
+      <span class="eyebrow">More case studies</span>
+      <div class="next-cases" style="margin-top: 14px;">
+        <a class="cs-card" href="spheres-fhir-platform.html"><div class="cs-body"><span class="eyebrow">Interoperability</span><h3>A federated FHIR platform for district public health</h3><span class="read-more">Read →</span></div></a>
+        <a class="cs-card" href="gcp-cost-optimization.html"><div class="cs-body"><span class="eyebrow">Cloud · FinOps</span><h3>Cloud spend down 79% in six weeks</h3><span class="read-more">Read →</span></div></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span data-year></span> Budi Triwibowo Yuli Widhiyanto</span>
+    <a href="mailto:budi@budiwidhiyanto.com">budi@budiwidhiyanto.com</a>
+  </div>
+</footer>
+<script src="../main.js"></script>
+</body>
+</html>

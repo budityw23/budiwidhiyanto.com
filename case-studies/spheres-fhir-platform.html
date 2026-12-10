@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case study: A federated FHIR platform for district public health · Budi Widhiyanto</title>
+  <meta name="description" content="How I architected SPHERES, a federated FHIR R4 public health platform serving 50,000+ patients across 80+ facilities in Indonesia.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="wrap nav">
+    <a class="brand" href="../index.html"><span class="brand-mark">BW</span>Budi Widhiyanto</a>
+    <button class="nav-toggle" aria-label="Menu">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html#use-cases">Use cases</a>
+      <a href="../index.html#case-studies">Case studies</a>
+      <a href="../index.html#writing">Writing</a>
+      <a class="btn btn-primary btn-sm" href="../index.html#contact">Get in touch</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="cs-hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../index.html#case-studies">Case studies</a> / Public health platform</div>
+      <span class="eyebrow">Interoperability · Analytics</span>
+      <h1>Building a federated FHIR platform for maternal and neonatal health</h1>
+      <p class="lead">Two Indonesian districts, 80+ puskesmas and hospitals, 15+ health information systems that don't talk to each other, and a goal of delivering district-level FHIR interoperability aligned with the national SatuSehat platform. I was the founding engineer and technical architect.</p>
+
+      <figure class="ill wide cs-ill" data-label="images/case-spheres.webp"><img src="../images/case-spheres.webp" alt="" onerror="this.remove()"></figure>
+
+      <dl class="meta-panel">
+        <div><dt>Client</dt><dd>OUCRU Indonesia · SPHERES</dd></div>
+        <div><dt>Funding</dt><dd>Gates Foundation-supported</dd></div>
+        <div><dt>Country</dt><dd>Indonesia (Purbalingga, Lombok Barat)</dd></div>
+        <div><dt>Project type</dt><dd>Federated FHIR R4 data platform</dd></div>
+        <div><dt>My role</dt><dd>Founding engineer, technical architect, lead of 6 engineers</dd></div>
+        <div><dt>Duration</dt><dd>Jan 2025 to now</dd></div>
+      </dl>
+
+      <div class="results">
+        <div class="result"><b>50k+</b><span>patients across 80+ facilities</span></div>
+        <div class="result"><b>15+</b><span>health information systems integrated, 35+ government systems mapped</span></div>
+        <div class="result"><b>58</b><span>Cloud Run microservices in production</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-section">
+    <div class="wrap prose">
+      <span class="eyebrow">The challenge</span>
+      <h2>Many systems, no shared picture</h2>
+      <p>Each district had puskesmas (primary care centers) and hospitals using different information systems, plus a lot of paper. Health offices could not easily follow a patient across facilities or see program indicators without manual reporting.</p>
+      <p>The constraints were real: limited budgets, varied infrastructure between districts, data that belongs to the local government, and national requirements around SatuSehat, Indonesia's health data exchange.</p>
+    </div>
+  </section>
+
+  <section class="cs-section">
+    <div class="wrap prose">
+      <span class="eyebrow">What I built</span>
+      <h2>Approach</h2>
+      <ol>
+        <li><b>Federated, per district.</b> Each district gets its own FHIR server and GCP project, so ownership and access stay local, while the design stays the same everywhere.</li>
+        <li><b>Terminology mapping across 35+ government systems.</b> 475+ LOINC, 200+ SNOMED CT and 180+ ICD-10 mappings, so a lab result or diagnosis means the same thing whichever system it came from.</li>
+        <li><b>Full interoperability mapper from day one.</b> Instead of a slow phased rollout, the mapper converts source data into many FHIR R4 resources at once: Patient, Encounter, Observation, Location, Organization, Practitioner, PractitionerRole, MedicationRequest, Immunization and more.</li>
+        <li><b>A medallion warehouse before FHIR.</b> 50+ BigQuery datasets in raw, cleaned and standardized layers, so data quality problems are fixed once, upstream. <a href="medallion-data-pipeline.html">Case study →</a></li>
+        <li><b>A bidirectional FHIR sync engine.</b> 2,000+ clinical resources a day between two FHIR servers, 6x faster than before with 90% lower API cost. <a href="fhir-sync-engine.html">Case study →</a></li>
+        <li><b>Patient deduplication.</b> Matching the same person across legacy systems, so one mother is one record.</li>
+        <li><b>Two ingestion paths for hospitals.</b> A web upload for facilities without integration capacity, and an API for those with modern systems.</li>
+        <li><b>Security and identity.</b> Keycloak for authentication with role-based access and audit logging on clinician-facing apps.</li>
+        <li><b>Observability.</b> Grafana dashboards and log monitoring for pipelines and services, so failures are noticed before users report them.</li>
+        <li><b>Analytics and quality measures.</b> FHIR data flows into BigQuery for dashboards, and I designed CQL-based quality measures for program indicators.</li>
+      </ol>
+      <div class="stack-list">
+        <span class="tag">FHIR R4</span><span class="tag">HAPI FHIR</span><span class="tag">Google Cloud Healthcare API</span><span class="tag">BigQuery</span><span class="tag">Cloud Run</span><span class="tag">Pub/Sub</span><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Keycloak</span><span class="tag">Grafana</span><span class="tag">CQL</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-section">
+    <div class="wrap prose">
+      <span class="eyebrow">Outcome</span>
+      <h2>A data layer other products can build on</h2>
+      <p>SPHERES now holds standardized FHIR data for 50,000+ patients across 80+ facilities, running on 58 Cloud Run microservices. Because the foundation is FHIR, new products plug in without new integrations: a maternal history dashboard for midwives, a daily AI briefing for health centers, OCR for the maternal and child health book, and patient-facing apps.</p>
+      <p>The platform is now expanding to new districts and to Central Java province.</p>
+    </div>
+  </section>
+
+  <section class="cs-section">
+    <div class="wrap prose">
+      <span class="eyebrow">What I learned</span>
+      <h2>Lessons</h2>
+      <ul>
+        <li><b>Clean before you convert.</b> FHIR does not fix bad data. A standardization layer before mapping saved us from fixing the same issue in ten places.</li>
+        <li><b>Identity is the hard part.</b> One person can show up as several Patient records across facilities. Plan for matching and merging early.</li>
+        <li><b>Design for the weakest site.</b> The district with the best infrastructure is where you experiment, not what you design for.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cs-section">
+    <div class="wrap">
+      <span class="eyebrow">More case studies</span>
+      <div class="next-cases" style="margin-top: 14px;">
+        <a class="cs-card" href="gcp-cost-optimization.html"><div class="cs-body"><span class="eyebrow">Cloud · FinOps</span><h3>Cloud spend down 79% in six weeks</h3><span class="read-more">Read →</span></div></a>
+        <a class="cs-card" href="ai-morning-briefing.html"><div class="cs-body"><span class="eyebrow">Clinical AI</span><h3>An AI morning briefing for 43 health centers</h3><span class="read-more">Read →</span></div></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span data-year></span> Budi Triwibowo Yuli Widhiyanto</span>
+    <a href="mailto:budi@budiwidhiyanto.com">budi@budiwidhiyanto.com</a>
+  </div>
+</footer>
+<script src="../main.js"></script>
+</body>
+</html>

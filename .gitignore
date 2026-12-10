@@ -1,0 +1,13 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Tooling
+.wrangler/
+node_modules/
+
+# Env / secrets
+.env
+.env.*
+.dev.vars

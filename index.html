@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Budi Widhiyanto · Senior Backend & AI Engineer for Health Data</title>
+  <meta name="claude:search" content="Draft personal portfolio website for a senior software and AI engineer working on FHIR health data platforms. Visitors browse use cases, case studies, open-source work and dev.to articles, then get in touch. Clean off-white layout with dark metric bands, in the style of a product use-case page.">
+  <meta name="description" content="Senior Backend & AI Engineer. Data-intensive backend systems for healthcare and fintech, FHIR R4 interoperability at national scale, and AI measured against labelled data. Founding engineer of SPHERES, serving 50,000+ patients in Indonesia.">
+  <meta property="og:title" content="Budi Widhiyanto · Health Data Platforms & Clinical AI">
+  <meta property="og:description" content="FHIR R4, HL7, healthcare data pipelines, analytics and AI. Case studies from real public health deployments.">
+  <meta property="og:url" content="https://budiwidhiyanto.com/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="wrap nav">
+    <a class="brand" href="#top"><span class="brand-mark">BW</span>Budi Widhiyanto</a>
+    <button class="nav-toggle" aria-label="Menu">Menu</button>
+    <div class="nav-links">
+      <a href="#use-cases">Use cases</a>
+      <a href="#case-studies">Case studies</a>
+      <a href="#writing">Writing</a>
+      <a href="#experience">Experience</a>
+      <a href="#about">About</a>
+      <a class="btn btn-primary btn-sm" href="#contact">Get in touch</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Senior Backend & AI Engineer · FHIR R4 / HL7 · Data pipelines</span>
+        <h1>I build data-heavy backends, and AI you can measure.</h1>
+        <p class="lead">8+ years of backend and data engineering across healthcare, fintech and consumer platforms. Today I am the founding engineer of SPHERES, a Gates Foundation-supported federated FHIR R4 platform for maternal and neonatal health, serving 50,000+ patients across 80+ facilities in Indonesia.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#case-studies">See case studies</a>
+          <a class="btn btn-ghost" href="Budi-Widhiyanto-CV.pdf" target="_blank" rel="noopener">Download CV</a>
+        </div>
+        <div class="tags">
+          <span class="tag accent">FHIR-native</span>
+          <span class="tag accent">AI-assisted</span>
+          <span class="tag accent">Cost-aware</span>
+          <span class="tag">Open to remote & contract</span>
+        </div>
+        <p class="roles">Roles I fit: <b>Senior Backend Engineer</b> · <b>Health Data Platform Engineer</b> · <b>Data Engineer</b> · <b>AI Engineer</b></p>
+      </div>
+      <figure class="ill float" data-label="images/hero-health-data.webp">
+        <img src="images/hero-health-data.webp" alt="Illustration of health records from clinics flowing into a connected data platform" onerror="this.remove()">
+      </figure>
+    </div>
+  </section>
+
+  <!-- HOW I WORK -->
+  <section style="padding-top: 20px;">
+    <div class="wrap">
+      <div class="intro-grid">
+        <div class="section-head">
+          <span class="eyebrow">What I do</span>
+          <h2>End-to-end, from raw records to decisions</h2>
+          <p>I'm a backend and data engineer first, with deep health domain knowledge on top. I work across the whole lifecycle, so the pieces fit together instead of being stitched at the end.</p>
+        </div>
+        <div class="flow-card" aria-label="Typical data flow I build">
+        <div class="flow-title">// a typical pipeline I build</div>
+        <div class="flow-step"><i class="flow-dot"></i><div><b>Source systems</b><span>SIMRS, ePuskesmas, HL7 v2, CSV, OCR'd paper forms</span></div></div>
+        <div class="flow-step"><i class="flow-dot"></i><div><b>Medallion layer</b><span>raw → clean → standardized, in BigQuery</span></div></div>
+        <div class="flow-step"><i class="flow-dot"></i><div><b>FHIR R4</b><span>Patient, Encounter, Observation, Immunization…</span></div></div>
+        <div class="flow-step"><i class="flow-dot"></i><div><b>Analytics</b><span>dashboards, quality measures, longitudinal views</span></div></div>
+        <div class="flow-step"><i class="flow-dot"></i><div><b>AI on top</b><span>briefings, summaries, RAG, agents with scoped access</span></div></div>
+      </div>
+      </div>
+      <div class="cap-grid">
+        <div class="cap"><span class="eyebrow">Data engineering</span><h3>Pipelines & platforms</h3><p>BigQuery medallion layers, PySpark and Python pipelines, Pub/Sub ingestion, and analytics that stay cheap at scale.</p></div>
+        <div class="cap"><span class="eyebrow">Full-stack</span><h3>Products people use</h3><p>FastAPI, Java and NestJS backends, React frontends, Keycloak auth, deployed on Cloud Run and Docker.</p></div>
+        <div class="cap"><span class="eyebrow">Interoperability</span><h3>FHIR & HL7</h3><p>FHIR R4 mappers, HL7 v2 to FHIR pipelines, HAPI FHIR and Google Cloud Healthcare API, national profiles.</p></div>
+        <div class="cap"><span class="eyebrow">Clinical AI</span><h3>AI on real data</h3><p>LLM briefings, OCR for paper records, RAG over FHIR, and AI agents with properly scoped access.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- METRICS -->
+  <div class="metrics">
+    <div class="wrap metric-grid">
+      <div class="metric"><b>50k+</b><span>patients across 80+ facilities on the FHIR platform I architected</span></div>
+      <div class="metric"><b>6x</b><span>faster FHIR sync (30 → 5 min) with 90% lower API cost</span></div>
+      <div class="metric"><b>58</b><span>Cloud Run microservices feeding a 50+ dataset BigQuery warehouse</span></div>
+      <div class="metric"><b>97%</b><span>retrieval recall on my grounded clinical RAG over FHIR</span></div>
+    </div>
+  </div>
+
+  <!-- BEFORE / AFTER -->
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">The shift</span>
+        <h2>From scattered records to usable health data</h2>
+        <p>What changes when the data layer is designed properly from day one.</p>
+      </div>
+      <div class="compare">
+        <div class="compare-row">
+          <div class="compare-cell before"><small>Usually</small><p>Every facility runs a different system, and data lives in silos that never talk to each other.</p></div>
+          <div class="compare-cell after"><small>With a FHIR-native platform</small><ul><li>One standard model (FHIR R4) across facilities</li><li>Federated per district, so ownership stays local</li></ul></div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-cell before"><small>Usually</small><p>Health workers wait for monthly reports, or dig through paper books to see a patient's history.</p></div>
+          <div class="compare-cell after"><small>With a FHIR-native platform</small><ul><li>Longitudinal patient views in seconds</li><li>Daily AI briefings with what needs attention today</li></ul></div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-cell before"><small>Usually</small><p>Cloud bills grow quietly until someone notices, and nobody knows which query caused it.</p></div>
+          <div class="compare-cell after"><small>With a FHIR-native platform</small><ul><li>Cost visible per project and per workload</li><li>Teams trained to query safely</li></ul></div>
+        </div>
+        <div class="compare-row">
+          <div class="compare-cell before"><small>Usually</small><p>AI is bolted on as a demo, with unclear data access and no way to check what it did.</p></div>
+          <div class="compare-cell after"><small>With a FHIR-native platform</small><ul><li>AI runs on clean, standardized data</li><li>Scoped credentials, audit logs, data residency respected</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- USE CASES -->
+  <section id="use-cases" style="background: var(--paper-2);">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Use cases</span>
+        <h2>Problems I have solved in production</h2>
+        <p>Each one comes from real work, not a tutorial.</p>
+      </div>
+      <div class="uc-grid">
+        <article class="uc">
+          <span class="eyebrow">Interoperability</span>
+          <h3>One FHIR layer for 80+ facilities</h3>
+          <p>Federated FHIR R4 platform for two districts, aligned with SatuSehat, converting data from 15+ health information systems into standard resources.</p>
+          <div class="tags"><span class="tag">FHIR R4</span><span class="tag">HAPI FHIR</span><span class="tag">Cloud Healthcare API</span></div>
+        </article>
+        <article class="uc">
+          <span class="eyebrow">Backend</span>
+          <h3>FHIR sync, 6x faster at 10% of the cost</h3>
+          <p>Bidirectional sync of 2,000+ clinical resources a day between two FHIR servers, using batching, conflict resolution and delta-based fetching.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Clean Architecture</span><span class="tag">Cloud Run</span></div>
+        </article>
+        <article class="uc">
+          <span class="eyebrow">Terminology</span>
+          <h3>35+ government systems, one vocabulary</h3>
+          <p>Terminology mapping covering 475+ LOINC, 200+ SNOMED CT and 180+ ICD-10 codes, so data from different systems means the same thing.</p>
+          <div class="tags"><span class="tag">LOINC</span><span class="tag">SNOMED CT</span><span class="tag">ICD-10</span></div>
+        </article>
+        <article class="uc">
+          <span class="eyebrow">Data engineering</span>
+          <h3>A 50+ dataset medallion warehouse</h3>
+          <p>Raw, cleaned and standardized layers in BigQuery, fed by 15+ systems, so data quality is fixed once before FHIR and analytics.</p>
+          <div class="tags"><span class="tag">BigQuery</span><span class="tag">Cloud Run</span><span class="tag">SQL</span></div>
+        </article>
+        <article class="uc">
+          <span class="eyebrow">Cloud cost</span>
+          <h3>Cloud spend down 79% in six weeks</h3>
+          <p>From Rp 16.6M to Rp 3.5M a day: BigQuery query fixes, on-demand pricing, 44 Cloud Run services right-sized, and dead jobs removed.</p>
+          <div class="tags"><span class="tag">GCP</span><span class="tag">BigQuery</span><span class="tag">FinOps</span></div>
+        </article>
+        <article class="uc">
+          <span class="eyebrow">Clinical AI</span>
+          <h3>AI you can measure</h3>
+          <p>A decision layer at 94% notifiable-disease detection, and a RAG system with 95.7% citation accuracy that refuses to guess.</p>
+          <div class="tags"><span class="tag">LLM</span><span class="tag">RAG</span><span class="tag">pgvector</span></div>
+        </article>
+        <article class="uc">
+          <span class="eyebrow">AI in production</span>
+          <h3>Briefings for 43 facility heads before 07:00</h3>
+          <p>Gemini Vision reads facility dashboards and sends each head a WhatsApp summary, later moved to an Indonesia-hosted LLM for data residency.</p>
+          <div class="tags"><span class="tag">LLM</span><span class="tag">Playwright</span><span class="tag">Automation</span></div>
+        </article>
+        <article class="uc">
+          <span class="eyebrow">Full-stack product</span>
+          <h3>A full pregnancy history in one view</h3>
+          <p>Web app for midwives: search by national ID, see every visit and trend, with role-based login and an access audit trail.</p>
+          <div class="tags"><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">Keycloak</span></div>
+        </article>
+        <article class="uc">
+          <span class="eyebrow">Legacy integration</span>
+          <h3>HL7 v2 to FHIR, 274 tests</h3>
+          <p>Open-source maternity pipeline with Mirth Connect, FastAPI and HAPI FHIR, AU and EU profiles, 90% coverage, tests under 10 seconds.</p>
+          <div class="tags"><span class="tag">HL7 v2</span><span class="tag">Mirth Connect</span><span class="tag">FastAPI</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASE STUDIES -->
+  <section id="case-studies">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Case studies</span>
+        <h2>How the work actually went</h2>
+        <p>The context, the constraints, what I built, and what changed.</p>
+      </div>
+      <div class="cs-grid">
+        <a class="cs-card featured" href="case-studies/spheres-fhir-platform.html">
+          <div class="cs-thumb thumb-a">FHIR<small>Public health platform</small><img src="images/case-spheres.webp" alt="" onerror="this.remove()"></div>
+          <div class="cs-body">
+            <span class="eyebrow">Interoperability · Architecture</span>
+            <h3>Building a federated FHIR platform for maternal and neonatal health</h3>
+            <dl class="cs-meta"><div><dt>Industry</dt><dd>Public health</dd></div><div><dt>Country</dt><dd>Indonesia</dd></div><div><dt>Role</dt><dd>Founding engineer</dd></div><div><dt>Duration</dt><dd>2025 to now</dd></div></dl>
+            <span class="read-more">Read case study →</span>
+          </div>
+        </a>
+        <a class="cs-card" href="case-studies/fhir-sync-engine.html">
+          <div class="cs-thumb thumb-c">6x<small>Backend</small><img src="images/case-fhir-sync.webp" alt="" onerror="this.remove()"></div>
+          <div class="cs-body">
+            <span class="eyebrow">Backend · Integration</span>
+            <h3>A FHIR sync engine, 6x faster</h3>
+            <dl class="cs-meta"><div><dt>Industry</dt><dd>Public health</dd></div><div><dt>Country</dt><dd>Indonesia</dd></div><div><dt>Role</dt><dd>Architect</dd></div><div><dt>Status</dt><dd>In production</dd></div></dl>
+            <span class="read-more">Read case study →</span>
+          </div>
+        </a>
+        <a class="cs-card featured" href="case-studies/ai-on-fhir.html">
+          <div class="cs-thumb thumb-d">AI<small>Measured clinical AI</small><img src="images/case-ai-on-fhir.webp" alt="" onerror="this.remove()"></div>
+          <div class="cs-body">
+            <span class="eyebrow">Clinical AI · Evaluation</span>
+            <h3>AI on FHIR, measured against labelled data</h3>
+            <dl class="cs-meta"><div><dt>Type</dt><dd>Open-source R&D</dd></div><div><dt>Projects</dt><dd>Jev × FHIR, FHIR RAG</dd></div><div><dt>Role</dt><dd>Sole engineer</dd></div><div><dt>Status</dt><dd>Published</dd></div></dl>
+            <span class="read-more">Read case study →</span>
+          </div>
+        </a>
+        <a class="cs-card" href="case-studies/medallion-data-pipeline.html">
+          <div class="cs-thumb thumb-e">Data<small>Data engineering</small><img src="images/case-medallion-pipeline.webp" alt="" onerror="this.remove()"></div>
+          <div class="cs-body">
+            <span class="eyebrow">Data engineering</span>
+            <h3>A 50+ dataset medallion warehouse</h3>
+            <dl class="cs-meta"><div><dt>Industry</dt><dd>Public health</dd></div><div><dt>Country</dt><dd>Indonesia</dd></div><div><dt>Role</dt><dd>Architect</dd></div><div><dt>Sources</dt><dd>15+ systems</dd></div></dl>
+            <span class="read-more">Read case study →</span>
+          </div>
+        </a>
+        <a class="cs-card" href="case-studies/gcp-cost-optimization.html">
+          <div class="cs-thumb thumb-b">−79%<small>Cloud cost</small><img src="images/case-gcp-cost.webp" alt="" onerror="this.remove()"></div>
+          <div class="cs-body">
+            <span class="eyebrow">Cloud · FinOps</span>
+            <h3>Cloud spend down 79% in six weeks</h3>
+            <dl class="cs-meta"><div><dt>Industry</dt><dd>Public health</dd></div><div><dt>Country</dt><dd>Indonesia</dd></div><div><dt>Role</dt><dd>Initiative lead</dd></div><div><dt>Time</dt><dd>6 weeks</dd></div></dl>
+            <span class="read-more">Read case study →</span>
+          </div>
+        </a>
+        <a class="cs-card" href="case-studies/maternal-history-dashboard.html">
+          <div class="cs-thumb thumb-d">Web<small>Full-stack product</small><img src="images/case-maternal-history.webp" alt="" onerror="this.remove()"></div>
+          <div class="cs-body">
+            <span class="eyebrow">Full-stack · Clinical tool</span>
+            <h3>A maternal history web app for midwives</h3>
+            <dl class="cs-meta"><div><dt>Industry</dt><dd>Maternal care</dd></div><div><dt>Country</dt><dd>Indonesia</dd></div><div><dt>Role</dt><dd>Full-stack lead</dd></div><div><dt>Stack</dt><dd>FastAPI, React</dd></div></dl>
+            <span class="read-more">Read case study →</span>
+          </div>
+        </a>
+        <a class="cs-card" href="case-studies/ai-morning-briefing.html">
+          <div class="cs-thumb thumb-c">AI<small>Clinical operations</small><img src="images/case-morning-briefing.webp" alt="" onerror="this.remove()"></div>
+          <div class="cs-body">
+            <span class="eyebrow">AI in production</span>
+            <h3>An AI morning briefing for 43 health centers</h3>
+            <dl class="cs-meta"><div><dt>Industry</dt><dd>Primary care</dd></div><div><dt>Country</dt><dd>Indonesia</dd></div><div><dt>Role</dt><dd>Architect & lead</dd></div><div><dt>Status</dt><dd>In production</dd></div></dl>
+            <span class="read-more">Read case study →</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPEN SOURCE -->
+  <section style="padding-top: 0;">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Open source</span>
+        <h2>Work you can read line by line</h2>
+      </div>
+      <div class="os-list">
+        <div class="os-item">
+          <div>
+            <h3>maternity-hl7-to-fhir-pipeline</h3>
+            <p>HL7 v2 maternity messages (ADT, ORM, ORU) to FHIR R4 with Mirth Connect, FastAPI and HAPI FHIR. AU Base and EU profiles, IPS, 274 tests at 90% coverage, mypy strict.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">HL7 v2</span><span class="tag">FHIR R4</span><span class="tag">Mirth Connect</span></div>
+          </div>
+          <a class="btn btn-ghost btn-sm" href="https://github.com/budityw23/maternity-hl7-to-fhir-pipeline" target="_blank" rel="noopener">View repo</a>
+        </div>
+        <div class="os-item">
+          <div>
+            <h3>fhir-rag</h3>
+            <p>Grounded clinical Q&A over FHIR R4 records with hybrid search and resource-level citations. 97.1% retrieval recall, 95.7% citation accuracy, and it refuses when the data can't support an answer.</p>
+            <div class="tags"><span class="tag">RAG</span><span class="tag">pgvector</span><span class="tag">FastAPI</span></div>
+          </div>
+          <a class="btn btn-ghost btn-sm" href="https://github.com/budityw23/fhir-rag" target="_blank" rel="noopener">View repo</a>
+        </div>
+        <div class="os-item">
+          <div>
+            <h3>fhir_jev</h3>
+            <p>A typed AI decision layer on FHIR data: record quality scoring, bundle routing and notifiable-disease flags, tested against handwritten rules on 204 labelled cases.</p>
+            <div class="tags"><span class="tag">AI</span><span class="tag">FHIR</span><span class="tag">Evaluation</span></div>
+          </div>
+          <a class="btn btn-ghost btn-sm" href="https://github.com/budityw23/fhir_jev" target="_blank" rel="noopener">View repo</a>
+        </div>
+        <div class="os-item">
+          <div>
+            <h3>fhir-mcp-oauth2-demo</h3>
+            <p>OAuth2 client credentials and SMART scopes for FHIR MCP servers. An agent holding an Observation-only token tries to read Patients, and the server says 403.</p>
+            <div class="tags"><span class="tag">MCP</span><span class="tag">SMART on FHIR</span><span class="tag">OAuth2</span></div>
+          </div>
+          <a class="btn btn-ghost btn-sm" href="https://github.com/budityw23/fhir-mcp-oauth2-demo" target="_blank" rel="noopener">View repo</a>
+        </div>
+        <p style="color:var(--muted);font-size:.92rem;margin:6px 0 0;">Also contributed: <a href="https://github.com/langcare/langcare-mcp-fhir/pull/10" target="_blank" rel="noopener">OAuth2 support for langcare-mcp-fhir</a> and an <a href="https://github.com/TIET-AI/tietai-synthea/issues/138" target="_blank" rel="noopener">export-profile proposal for tietai-synthea</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WRITING -->
+  <section id="writing" style="background: var(--paper-2);">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Writing</span>
+        <h2>Notes from building health data systems</h2>
+        <p>26 articles on dev.to about FHIR, AI, backend design and cloud costs. The latest load automatically.</p>
+      </div>
+      <div class="post-grid" id="post-grid">
+        <!-- Fallback cards: shown only if the dev.to API can't be reached -->
+        <a class="post" href="https://dev.to/budiwidhiyanto/how-an-ai-agent-gets-a-key-to-a-fhir-server-oauth2-client-credentials-smart-backend-services-and-2ll5" target="_blank" rel="noopener">
+          <time>Nov 2026 · 13 min</time>
+          <h3>How an AI agent gets a key to a FHIR server</h3>
+          <p>OAuth2 client credentials, SMART Backend Services and MCP, from the agent's side.</p>
+          <div class="tags"><span class="tag">#fhir</span><span class="tag">#mcp</span></div>
+        </a>
+        <a class="post" href="https://dev.to/budiwidhiyanto/fhir-validation-doesnt-tell-you-what-to-do-next-so-i-built-a-decision-layer-1gff" target="_blank" rel="noopener">
+          <time>Nov 2026 · 10 min</time>
+          <h3>FHIR validation doesn't tell you what to do next</h3>
+          <p>A decision layer that adds next-action guidance on top of FHIR validation.</p>
+          <div class="tags"><span class="tag">#fhir</span><span class="tag">#ai</span></div>
+        </a>
+        <a class="post" href="https://dev.to/budiwidhiyanto/i-built-a-rag-system-that-answers-questions-from-fhir-records-and-refuses-to-guess-3n73" target="_blank" rel="noopener">
+          <time>Aug 2026 · 6 min</time>
+          <h3>A RAG system over FHIR that refuses to guess</h3>
+          <p>Grounded answers with resource-level citations, and honest refusals.</p>
+          <div class="tags"><span class="tag">#rag</span><span class="tag">#fhir</span></div>
+        </a>
+        <a class="post" href="https://dev.to/budiwidhiyanto/our-gcp-daily-cost-dropped-80-in-six-weeks-here-is-every-change-we-made-3p20" target="_blank" rel="noopener">
+          <time>Jul 2026 · 12 min</time>
+          <h3>Our GCP daily cost dropped 80% in six weeks</h3>
+          <p>Every change we made to BigQuery, Cloud Run and Secret Manager.</p>
+          <div class="tags"><span class="tag">#gcp</span><span class="tag">#bigquery</span></div>
+        </a>
+        <a class="post" href="https://dev.to/budiwidhiyanto/i-ignored-git-worktrees-for-years-ai-agents-made-me-finally-use-them-5gf" target="_blank" rel="noopener">
+          <time>Apr 2026 · 10 min</time>
+          <h3>Fixing 168K failed FHIR conversions with parallel AI agents</h3>
+          <p>Parallel agents and git worktrees against a large conversion backlog.</p>
+          <div class="tags"><span class="tag">#ai</span><span class="tag">#fhir</span></div>
+        </a>
+        <a class="post" href="https://dev.to/budiwidhiyanto/how-i-built-an-ai-agent-that-writes-fhir-templates-in-hours-instead-of-days-32b3" target="_blank" rel="noopener">
+          <time>Apr 2026 · 17 min</time>
+          <h3>An AI agent that writes FHIR templates in hours, not days</h3>
+          <p>Automating FHIR JSON template drafting with an agent.</p>
+          <div class="tags"><span class="tag">#ai</span><span class="tag">#agents</span></div>
+        </a>
+      </div>
+      <h3 style="margin:48px 0 18px;">Backend, system design & data</h3>
+      <div class="post-grid">
+        <a class="post" href="https://dev.to/budiwidhiyanto/designing-a-scalable-backend-for-flash-sales-4g9o" target="_blank" rel="noopener">
+          <time>System design · most read</time>
+          <h3>Designing a scalable backend for flash sales</h3>
+          <p>Traffic spikes and limited stock, handled at the same time.</p>
+          <div class="tags"><span class="tag">#systemdesign</span><span class="tag">#java</span></div>
+        </a>
+        <a class="post" href="https://dev.to/budiwidhiyanto/ensuring-reliable-payment-systems-with-idempotency-2d0l" target="_blank" rel="noopener">
+          <time>Fintech</time>
+          <h3>Reliable payment systems with idempotency</h3>
+          <p>Keeping payments correct when requests are retried.</p>
+          <div class="tags"><span class="tag">#java</span><span class="tag">#payments</span></div>
+        </a>
+        <a class="post" href="https://dev.to/budiwidhiyanto/caching-strategies-across-application-layers-building-faster-more-scalable-products-h08" target="_blank" rel="noopener">
+          <time>Architecture · 22 min</time>
+          <h3>Caching strategies across application layers</h3>
+          <p>Where to cache, and what each layer costs you.</p>
+          <div class="tags"><span class="tag">#architecture</span></div>
+        </a>
+        <a class="post" href="https://dev.to/budiwidhiyanto/how-a-simple-qr-code-generator-ate-all-my-ram-a-tale-of-50000-qr-codes-1nkg" target="_blank" rel="noopener">
+          <time>Performance</time>
+          <h3>How a QR code generator ate all my RAM</h3>
+          <p>50,000 QR codes and a memory problem.</p>
+          <div class="tags"><span class="tag">#python</span><span class="tag">#performance</span></div>
+        </a>
+        <a class="post" href="https://dev.to/budiwidhiyanto/building-a-fhir-patient-deduplication-system-a-journey-from-chaos-to-performance-4h65" target="_blank" rel="noopener">
+          <time>Data · 18 min</time>
+          <h3>Building a FHIR patient deduplication system</h3>
+          <p>Matching patients from legacy systems, fast.</p>
+          <div class="tags"><span class="tag">#fhir</span><span class="tag">#dataengineering</span></div>
+        </a>
+        <a class="post" href="https://dev.to/budiwidhiyanto/the-art-of-pull-requests-a-developers-guide-to-smooth-code-reviews-38bk" target="_blank" rel="noopener">
+          <time>Engineering practice</time>
+          <h3>Mastering the art of pull requests</h3>
+          <p>Writing PRs that make code reviews smooth.</p>
+          <div class="tags"><span class="tag">#github</span></div>
+        </a>
+      </div>
+      <div class="writing-foot"><a class="btn btn-ghost" href="https://dev.to/budiwidhiyanto" target="_blank" rel="noopener">All 26 articles on dev.to</a></div>
+    </div>
+  </section>
+
+  <!-- BEYOND HEALTHCARE -->
+  <section id="experience">
+    <div class="wrap beyond-grid">
+      <div>
+        <span class="eyebrow">Beyond healthcare</span>
+        <h2>A general engineer before a health engineer</h2>
+        <p style="color:var(--ink-2);font-size:1.05rem;">Before SPHERES I spent years on fintech, consumer and data products. That is where I learned to ship, scale and keep systems running.</p>
+        <figure class="ill" data-label="images/beyond-healthcare.webp" style="margin-top:26px;">
+          <img src="images/beyond-healthcare.webp" alt="Illustration of fintech, community, HR and big data products connected along one career path" onerror="this.remove()">
+        </figure>
+      </div>
+      <div class="timeline">
+        <div class="tl-item"><time>2025 – now</time><div><h3>OUCRU Indonesia</h3><span class="role">Senior Software Engineer · Health data platforms</span><p>Founding engineer of SPHERES. FHIR sync engine, terminology mapping, 58 Cloud Run services and a BigQuery medallion warehouse. Lead a distributed team of six.</p><div class="tags"><span class="tag">FHIR</span><span class="tag">BigQuery</span><span class="tag">FastAPI</span></div></div></div>
+        <div class="tl-item"><time>2022 – 2024</time><div><h3>Kuelap</h3><span class="role">Senior Software Engineer, technical lead · Fintech</span><p>Lending platform for 1,000+ microfinance institutions and 20M+ members, fully remote for a Seattle-based company.</p><div class="tags"><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">GCP</span></div></div></div>
+        <div class="tl-item"><time>2018 – 2022</time><div><h3>GDP Labs</h3><span class="role">Senior Software Development Engineer · Consumer & SaaS</span><p>High-traffic systems for Kaskus (10M+ monthly active users), one of Indonesia's largest online communities, and Catapa HRIS.</p><div class="tags"><span class="tag">Java</span><span class="tag">Backend</span><span class="tag">SaaS</span></div></div></div>
+        <div class="tl-item"><time>2019 – 2020</time><div><h3>PT Kedata</h3><span class="role">Software Engineer (freelance) · Data engineering</span><p>PySpark data pipelines, done part-time alongside GDP Labs.</p><div class="tags"><span class="tag">PySpark</span><span class="tag">Pipelines</span></div></div></div>
+        <div class="tl-item"><time>2016 – 2017</time><div><h3>Universitas Gadjah Mada</h3><span class="role">Research Assistant · Big data</span><p>Analyzed 200M+ TransJakarta fare records with PySpark for a paper published in IEEE Xplore.</p><div class="tags"><span class="tag">PySpark</span><span class="tag">ML</span><span class="tag">IEEE</span></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO I HELP -->
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Who I work with</span>
+        <h2>Ways we can work together</h2>
+      </div>
+      <div class="aud-grid">
+        <div class="aud"><h3>Product & healthtech teams</h3><p>Join as a senior backend, data or AI engineer. Healthcare is my deepest domain, but not a requirement. Full-time remote, worldwide.</p></div>
+        <div class="aud"><h3>Global health programs</h3><p>NGOs, research units and ministries that need interoperable data in low-resource settings. I know that context from the inside.</p></div>
+        <div class="aud"><h3>Contract projects</h3><p>Scoped work: an HL7 to FHIR pipeline, a FHIR to BigQuery analytics layer, a cost review, or an AI feature on existing FHIR data.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" style="padding-top: 0;">
+    <div class="wrap about-grid">
+      <div>
+        <span class="eyebrow">About</span>
+        <h2>Strong CS fundamentals, deep health domain</h2>
+        <p>I'm Budi, a Senior Software Engineer at the Oxford University Clinical Research Unit (OUCRU) Indonesia, based in Yogyakarta. I build data-intensive backend systems for healthcare and fintech, and AI that is measured against labelled data before anyone relies on it.</p>
+        <p>On SPHERES I lead a distributed team of six engineers delivering district-level FHIR interoperability in Indonesia, aligned with the national SatuSehat platform.</p>
+        <p>I sit at an unusual intersection: strong computer science fundamentals from fintech, consumer platforms and big data research, plus real experience with how health data looks in district clinics.</p>
+        <p>I care about boring reliability: tests before code, observability, clear docs, and cloud bills that don't surprise anyone.</p>
+        <figure class="ill wide" data-label="images/about-workspace.webp" style="margin-top:24px;">
+          <img src="images/about-workspace.webp" alt="Illustration of a developer desk in Yogyakarta with code and data dashboards" onerror="this.remove()">
+        </figure>
+      </div>
+      <aside class="facts">
+        <dl>
+          <div><dt>Current</dt><dd>Senior Software Engineer, OUCRU Indonesia</dd></div>
+          <div><dt>Roles I fit</dt><dd>Senior Backend Engineer · Health Data Platform Engineer · Data Engineer · AI Engineer</dd></div>
+          <div><dt>Focus</dt><dd>Backend · Data engineering · FHIR R4 / HL7 · Clinical AI</dd></div>
+          <div><dt>Stack</dt><dd>Python (FastAPI) · Java (Spring Boot) · TypeScript · React · PySpark · GCP (Cloud Run, BigQuery, Pub/Sub, Healthcare API) · Kubernetes · PostgreSQL · pgvector · HAPI FHIR · Mirth Connect</dd></div>
+          <div><dt>Certification</dt><dd>HL7 FHIR Fundamentals (AeHIN, 2026)</dd></div>
+          <div><dt>Education</dt><dd>B.Eng. Computer Science, Universitas Gadjah Mada</dd></div>
+          <div><dt>CV</dt><dd><a href="Budi-Widhiyanto-CV.pdf" target="_blank" rel="noopener">Download PDF (2 pages)</a></dd></div>
+          <div><dt>Location</dt><dd>Yogyakarta, Indonesia (UTC+7) · open to remote</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" style="padding-top: 0;">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">FAQ</span><h2>Common questions</h2></div>
+      <details><summary>Can you work with teams in other time zones?</summary><p>Yes. I already lead a team spread across Indonesia and worked fully remote for a Seattle-based company. I can overlap with APAC and EU hours, and with US Eastern core hours for full-time roles.</p></details>
+      <details><summary>Are you open to contract or part-time work?</summary><p>Yes. Contract, part-time and full-time remote are all on the table. Tell me about the project and I'll reply with how I would approach it.</p></details>
+      <details><summary>Do you only do FHIR work?</summary><p>No. FHIR is where I go deepest, but I'm a backend, data and AI engineer first. I'm happy on general backend, data engineering or AI engineering roles too.</p></details>
+      <details><summary>Which FHIR servers have you used in production?</summary><p>HAPI FHIR and Google Cloud Healthcare API, with data flowing into BigQuery for analytics.</p></details>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" style="padding-top: 0;">
+    <div class="wrap">
+      <div class="contact">
+        <div>
+          <h2>Have a health data problem?</h2>
+          <p>Hiring, a contract project, or just want to talk FHIR. Email is the fastest way to reach me, and I usually reply within a day.</p>
+          <a class="btn" style="background:#fff;color:var(--accent);" href="mailto:budi@budiwidhiyanto.com">budi@budiwidhiyanto.com</a>
+        </div>
+        <div class="contact-links">
+          <a href="https://www.linkedin.com/in/budiwidhiyanto" target="_blank" rel="noopener"><span>LinkedIn</span><small>/in/budiwidhiyanto</small></a>
+          <a href="https://github.com/budityw23" target="_blank" rel="noopener"><span>GitHub</span><small>budityw23</small></a>
+          <a href="https://dev.to/budiwidhiyanto" target="_blank" rel="noopener"><span>dev.to</span><small>articles</small></a>
+          <a href="Budi-Widhiyanto-CV.pdf" target="_blank" rel="noopener"><span>CV</span><small>PDF</small></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span data-year></span> Budi Triwibowo Yuli Widhiyanto</span>
+    <span>Built as plain HTML, hosted on Cloudflare Pages</span>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case study: A maternal history web app for midwives · Budi Widhiyanto</title>
+  <meta name="description" content="Full-stack case study: a FastAPI and React web app that gives midwives a pregnant woman's full history from FHIR data, with role-based access and audit logs.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="wrap nav">
+    <a class="brand" href="../index.html"><span class="brand-mark">BW</span>Budi Widhiyanto</a>
+    <button class="nav-toggle" aria-label="Menu">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html#use-cases">Use cases</a>
+      <a href="../index.html#case-studies">Case studies</a>
+      <a href="../index.html#writing">Writing</a>
+      <a class="btn btn-primary btn-sm" href="../index.html#contact">Get in touch</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="cs-hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../index.html#case-studies">Case studies</a> / Full-stack product</div>
+      <span class="eyebrow">Full-stack · Clinical tool</span>
+      <h1>A maternal history web app for midwives</h1>
+      <p class="lead">When a pregnant woman arrives at a birth facility, the midwife often can't see what happened at her earlier antenatal visits. I built a web app that brings her whole history into one screen, on top of the district's FHIR data.</p>
+      <figure class="ill wide cs-ill" data-label="images/case-maternal-history.webp"><img src="../images/case-maternal-history.webp" alt="" onerror="this.remove()"></figure>
+
+      <dl class="meta-panel">
+        <div><dt>Client</dt><dd>OUCRU Indonesia · SPHERES</dd></div>
+        <div><dt>Users</dt><dd>Midwives at puskesmas and hospitals</dd></div>
+        <div><dt>Country</dt><dd>Indonesia (Purbalingga)</dd></div>
+        <div><dt>Project type</dt><dd>Full-stack web application</dd></div>
+        <div><dt>My role</dt><dd>Full-stack lead, built the Purbalingga version</dd></div>
+        <div><dt>Status</dt><dd>Live, with new features in progress</dd></div>
+      </dl>
+
+      <div class="results">
+        <div class="result"><b>1 search</b><span>national ID to full pregnancy history</span></div>
+        <div class="result"><b>3 roles</b><span>Admin, Facility Admin and User, with in-app user management</span></div>
+        <div class="result"><b>Audited</b><span>access dashboard showing who opened which record</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-section">
+    <div class="wrap prose">
+      <span class="eyebrow">The challenge</span>
+      <h2>The data existed, but not where the midwife was</h2>
+      <p>Antenatal visits were recorded across different puskesmas and already converted to FHIR in SPHERES. But there was no simple tool for a health worker at the point of care to look a mother up and see everything at once.</p>
+      <p>Two harder problems sat underneath. The same woman could appear as several Patient records, and maternal records are sensitive, so access had to be controlled and traceable without slowing care down.</p>
+    </div>
+  </section>
+
+  <section class="cs-section">
+    <div class="wrap prose">
+      <span class="eyebrow">What I built</span>
+      <h2>Approach</h2>
+      <ol>
+        <li><b>A simple flow.</b> Search by national ID (NIK), open the mother's profile, see her encounter list, then drill into any visit's details.</li>
+        <li><b>FastAPI backend over FHIR.</b> The API reads from the FHIR server and shapes resources into views a midwife understands, instead of exposing raw FHIR to the frontend.</li>
+        <li><b>React frontend.</b> A clean, fast interface built for busy clinic staff, not for engineers.</li>
+        <li><b>Patient record merging.</b> One NIK can map to several Patient ids for the same person, so the backend groups them into one history.</li>
+        <li><b>Keycloak login and audit.</b> Individual accounts with Admin, Facility Admin and User roles, in-app user management, and an access audit dashboard showing who opened which record.</li>
+        <li><b>Clinical summaries (in progress).</b> A summary across antenatal visits K1 to K6, risk flags for hypertension, diabetes and TB in pregnancy, and charts for weight and blood pressure over time.</li>
+      </ol>
+      <div class="stack-list">
+        <span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">FHIR R4</span><span class="tag">Keycloak</span><span class="tag">Python</span><span class="tag">GCP</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-section">
+    <div class="wrap prose">
+      <span class="eyebrow">Outcome</span>
+      <h2>From scattered visits to one screen</h2>
+      <p>The Purbalingga version is live, and I demoed the real features to midwives from puskesmas and hospitals. A colleague built the Lombok Barat version on the same approach. Next is an LLM-based suggestion feature that runs on a locally hosted model.</p>
+    </div>
+  </section>
+
+  <section class="cs-section">
+    <div class="wrap prose">
+      <span class="eyebrow">What I learned</span>
+      <h2>Lessons</h2>
+      <ul>
+        <li><b>Security should not slow care.</b> There was an idea to have mothers carry a QR code to unlock their records. I argued that individual login plus access logging already protects the data, while a QR step would slow every lookup and defeat the purpose. We went with login and audit.</li>
+        <li><b>Flag carefully.</b> For risk flags we decided to flag a single high blood pressure reading, confirm it after two visits, and tune it after feedback from doctors and midwives.</li>
+        <li><b>Hide FHIR from users.</b> FHIR is great for storage and exchange. Clinicians need their own vocabulary on screen.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cs-section">
+    <div class="wrap">
+      <span class="eyebrow">More case studies</span>
+      <div class="next-cases" style="margin-top: 14px;">
+        <a class="cs-card" href="spheres-fhir-platform.html"><div class="cs-body"><span class="eyebrow">Interoperability</span><h3>A federated FHIR platform for district public health</h3><span class="read-more">Read →</span></div></a>
+        <a class="cs-card" href="medallion-data-pipeline.html"><div class="cs-body"><span class="eyebrow">Data engineering</span><h3>A medallion data layer for messy health data</h3><span class="read-more">Read →</span></div></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span data-year></span> Budi Triwibowo Yuli Widhiyanto</span>
+    <a href="mailto:budi@budiwidhiyanto.com">budi@budiwidhiyanto.com</a>
+  </div>
+</footer>
+<script src="../main.js"></script>
+</body>
+</html>

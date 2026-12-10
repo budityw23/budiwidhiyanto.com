@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case study: A medallion data layer for messy health data · Budi Widhiyanto</title>
+  <meta name="description" content="Data engineering case study: a BigQuery medallion layer that cleans and standardizes health data from many sources before FHIR conversion and analytics.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="wrap nav">
+    <a class="brand" href="../index.html"><span class="brand-mark">BW</span>Budi Widhiyanto</a>
+    <button class="nav-toggle" aria-label="Menu">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html#use-cases">Use cases</a>
+      <a href="../index.html#case-studies">Case studies</a>
+      <a href="../index.html#writing">Writing</a>
+      <a class="btn btn-primary btn-sm" href="../index.html#contact">Get in touch</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="cs-hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../index.html#case-studies">Case studies</a> / Data engineering</div>
+      <span class="eyebrow">Data engineering</span>
+      <h1>A 50+ dataset medallion warehouse for messy health data</h1>
+      <p class="lead">Health data arrives from clinic systems, scrapers, hospital uploads and APIs, each with its own quirks. I designed a medallion warehouse in BigQuery so the data is cleaned and standardized once, before it becomes FHIR or reaches a dashboard.</p>
+      <figure class="ill wide cs-ill" data-label="images/case-medallion-pipeline.webp"><img src="../images/case-medallion-pipeline.webp" alt="" onerror="this.remove()"></figure>
+
+      <dl class="meta-panel">
+        <div><dt>Client</dt><dd>OUCRU Indonesia · SPHERES</dd></div>
+        <div><dt>Industry</dt><dd>Public health</dd></div>
+        <div><dt>Country</dt><dd>Indonesia</dd></div>
+        <div><dt>Project type</dt><dd>Data platform / ELT</dd></div>
+        <div><dt>My role</dt><dd>Architect and lead</dd></div>
+        <div><dt>Status</dt><dd>In production, still growing</dd></div>
+      </dl>
+
+      <div class="results">
+        <div class="result"><b>50+</b><span>BigQuery datasets across raw, cleaned and standardized layers</span></div>
+        <div class="result"><b>15+</b><span>health information systems feeding it</span></div>
+        <div class="result"><b>Once</b><span>each data quality rule is written, then reused everywhere</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-section">
+    <div class="wrap prose">
+      <span class="eyebrow">The challenge</span>
+      <h2>Converting dirty data to FHIR just makes dirty FHIR</h2>
+      <p>The first version of SPHERES mapped source data straight into FHIR resources. It worked, but every source had different formats, missing fields and duplicates, and fixing them inside each mapper meant the same rule lived in many places.</p>
+      <p>As SPHERES grows to new districts and new sources, like ePuskesmas data from a scraper built by the Ministry of Health team, that approach stops scaling.</p>
+    </div>
+  </section>
+
+  <section class="cs-section">
+    <div class="wrap prose">
+      <span class="eyebrow">What I built</span>
+      <h2>Approach</h2>
+      <ol>
+        <li><b>Ingest without judging.</b> Every source lands in a raw (bronze) layer as it arrived, through Cloud Run ingest APIs or file uploads, so nothing is lost and every record can be traced back.</li>
+        <li><b>Conform in one place.</b> A conformed layer standardizes each source with shared rules instead of per-source fixes inside the FHIR mappers.</li>
+        <li><b>Analytics-ready tables.</b> The top layer feeds both the FHIR mapper and analytics, refreshed by scheduled batch jobs with incremental delta loads.</li>
+        <li><b>FHIR from clean data.</b> The mapper now only maps. It no longer has to repair data.</li>
+        <li><b>Cost-safe by design.</b> Table design and querying habits taught in a team training module keep BigQuery costs predictable.</li>
+        <li><b>Next: open-source FHIR analytics.</b> I'm evaluating FHIR Data Pipes (OHS Foundation) to move data from HAPI FHIR into BigQuery as an alternative to Google Cloud Healthcare API.</li>
+      </ol>
+      <div class="stack-list">
+        <span class="tag">BigQuery</span><span class="tag">SQL</span><span class="tag">58 Cloud Run services</span><span class="tag">Python</span><span class="tag">Cloud Run</span><span class="tag">FHIR R4</span><span class="tag">FHIR Data Pipes</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-section">
+    <div class="wrap prose">
+      <span class="eyebrow">Why it matters</span>
+      <h2>A foundation for new districts</h2>
+      <p>With cleaning separated from mapping, adding a new district or source means writing an ingest step and reusing the rest. Analysts get trustworthy tables, and FHIR resources come out consistent across facilities.</p>
+      <p>This builds on earlier data work: PySpark pipelines at PT Kedata, and analysis of 200M+ TransJakarta fare records during big data research at UGM.</p>
+    </div>
+  </section>
+
+  <section class="cs-section">
+    <div class="wrap prose">
+      <span class="eyebrow">What I learned</span>
+      <h2>Lessons</h2>
+      <ul>
+        <li><b>Keep the raw data.</b> When a rule turns out wrong, you can rebuild from bronze instead of asking clinics to resend.</li>
+        <li><b>Standards are an output, not a cleaning tool.</b> FHIR describes clean data well. It doesn't make data clean.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cs-section">
+    <div class="wrap">
+      <span class="eyebrow">More case studies</span>
+      <div class="next-cases" style="margin-top: 14px;">
+        <a class="cs-card" href="gcp-cost-optimization.html"><div class="cs-body"><span class="eyebrow">Cloud · FinOps</span><h3>Cloud spend down 79% in six weeks</h3><span class="read-more">Read →</span></div></a>
+        <a class="cs-card" href="maternal-history-dashboard.html"><div class="cs-body"><span class="eyebrow">Full-stack</span><h3>A maternal history web app for midwives</h3><span class="read-more">Read →</span></div></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span data-year></span> Budi Triwibowo Yuli Widhiyanto</span>
+    <a href="mailto:budi@budiwidhiyanto.com">budi@budiwidhiyanto.com</a>
+  </div>
+</footer>
+<script src="../main.js"></script>
+</body>
+</html>

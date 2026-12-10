@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case study: AI on FHIR, measured against labelled data · Budi Widhiyanto</title>
+  <meta name="description" content="Clinical AI case study: a FHIR decision layer at 94% notifiable-disease detection and a grounded RAG system with 97.1% retrieval recall.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="wrap nav">
+    <a class="brand" href="../index.html"><span class="brand-mark">BW</span>Budi Widhiyanto</a>
+    <button class="nav-toggle" aria-label="Menu">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html#use-cases">Use cases</a>
+      <a href="../index.html#case-studies">Case studies</a>
+      <a href="../index.html#writing">Writing</a>
+      <a class="btn btn-primary btn-sm" href="../index.html#contact">Get in touch</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="cs-hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../index.html#case-studies">Case studies</a> / Clinical AI</div>
+      <span class="eyebrow">Clinical AI · Evaluation</span>
+      <h1>AI on FHIR, measured against labelled data</h1>
+      <p class="lead">Most AI and FHIR demos stop at "it answered". In clinical work, a fluent wrong answer is worse than no answer. These projects test AI on FHIR data against labelled cases, compare it with simple rules, and keep a person on the uncertain cases.</p>
+      <figure class="ill wide cs-ill" data-label="images/case-ai-on-fhir.webp"><img src="../images/case-ai-on-fhir.webp" alt="" onerror="this.remove()"></figure>
+
+      <dl class="meta-panel">
+        <div><dt>Type</dt><dd>Open-source R&D</dd></div>
+        <div><dt>Data</dt><dd>Synthetic FHIR R4 records</dd></div>
+        <div><dt>Projects</dt><dd>Jev × FHIR, FHIR RAG, FHIR MCP OAuth2</dd></div>
+        <div><dt>My role</dt><dd>Sole engineer</dd></div>
+        <div><dt>Stack</dt><dd>Python, pgvector, FastAPI, MCP</dd></div>
+        <div><dt>Status</dt><dd>Published with code and write-ups</dd></div>
+      </dl>
+
+      <div class="results">
+        <div class="result"><b>94%</b><span>notifiable-disease detection vs 68% for rules, 204 labelled cases</span></div>
+        <div class="result"><b>97.1%</b><span>retrieval recall on clinical questions over FHIR</span></div>
+        <div class="result"><b>95.7%</b><span>citation accuracy, with honest refusals</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-section">
+    <div class="wrap prose">
+      <span class="eyebrow">Project 1</span>
+      <h2>Jev × FHIR: a decision layer after validation</h2>
+      <p>A FHIR record can be valid and still be wrong to act on: a national ID with 15 digits instead of 16, or a dengue diagnosis marked "refuted". Validation says a record meets the spec. It doesn't say what to do next.</p>
+      <p>Jev × FHIR adds a decision layer using TypeSafe AI's Jev model to score record quality, route bundles and flag notifiable diseases. I tested it against handwritten rules on 204 labelled synthetic records:</p>
+      <ul>
+        <li><b>Notifiable disease:</b> 94% vs 68% for rules, at 100% precision</li>
+        <li><b>Bundle routing:</b> 95% vs 92%</li>
+        <li><b>Quality scoring:</b> 66% vs 55%</li>
+      </ul>
+      <p>The first run scored 84% on disease and lost routing to the rules (81% vs 92%). Both problems were mine: free-text diagnoses never reached the model, and I was asking the wrong routing question. It still misses some targets, and the results need confirming on new data.</p>
+      <p><a href="https://github.com/budityw23/fhir_jev" target="_blank" rel="noopener">Code</a> · <a href="https://dev.to/budiwidhiyanto/fhir-validation-doesnt-tell-you-what-to-do-next-so-i-built-a-decision-layer-1gff" target="_blank" rel="noopener">Write-up</a></p>
+    </div>
+  </section>
+
+  <section class="cs-section">
+    <div class="wrap prose">
+      <span class="eyebrow">Project 2</span>
+      <h2>FHIR RAG: answers with citations, or a refusal</h2>
+      <p>A grounded RAG system over FHIR patient records. Every claim must cite the exact resource it came from, and when the record can't support an answer, it says so.</p>
+      <ul>
+        <li><b>One resource, one chunk.</b> FHIR resources are already the right retrieval unit, so there are no overlapping token windows and every chunk has a citable ID.</li>
+        <li><b>Codes, not just words.</b> Terminology codes (LOINC, SNOMED CT) are extracted into a queryable column beside the embedding, so "HbA1c" and "glycated haemoglobin" find the same result.</li>
+        <li><b>Results on 52 questions across 78 patients:</b> 97.1% retrieval recall and 95.7% citation accuracy. Five of seven ungrounded results were correct refusals.</li>
+      </ul>
+      <p><a href="https://github.com/budityw23/fhir-rag" target="_blank" rel="noopener">Code</a> · <a href="https://dev.to/budiwidhiyanto/i-built-a-rag-system-that-answers-questions-from-fhir-records-and-refuses-to-guess-3n73" target="_blank" rel="noopener">Write-up</a></p>
+    </div>
+  </section>
+
+  <section class="cs-section">
+    <div class="wrap prose">
+      <span class="eyebrow">Project 3</span>
+      <h2>The guardrail is the token, not the prompt</h2>
+      <p>When an AI agent reads clinical data, the real limit is what its credentials allow. In my demo an agent with an Observation-only token tries to search Patients, and the FHIR server returns 403, with no prompt involved. The write-up covers OAuth2 client credentials, SMART Backend Services and where MCP fits.</p>
+      <p><a href="https://github.com/budityw23/fhir-mcp-oauth2-demo" target="_blank" rel="noopener">Code</a> · <a href="https://dev.to/budiwidhiyanto/how-an-ai-agent-gets-a-key-to-a-fhir-server-oauth2-client-credentials-smart-backend-services-and-2ll5" target="_blank" rel="noopener">Write-up</a></p>
+    </div>
+  </section>
+
+  <section class="cs-section">
+    <div class="wrap prose">
+      <span class="eyebrow">At work</span>
+      <h2>AI agents in my own engineering</h2>
+      <p>I also use AI agents to do engineering work faster, with tests and review on everything that ships. A 3-step agent turns data dictionaries and sample records into production FHIR mapping templates (deterministic code resolution, generation, then a converter run with a 7-layer validator and bounded auto-fix). It cut template work from 3–4 days to 3–6 hours across 60 templates in ten health programmes, and v2 uses about 70% fewer tokens. I also used parallel agents with git worktrees to work through 168K failed FHIR conversions.</p>
+      <p><a href="https://dev.to/budiwidhiyanto/how-i-built-an-ai-agent-that-writes-fhir-templates-in-hours-instead-of-days-32b3" target="_blank" rel="noopener">FHIR template agent</a> · <a href="https://dev.to/budiwidhiyanto/i-ignored-git-worktrees-for-years-ai-agents-made-me-finally-use-them-5gf" target="_blank" rel="noopener">168K failed conversions</a></p>
+    </div>
+  </section>
+
+  <section class="cs-section">
+    <div class="wrap prose">
+      <span class="eyebrow">What I learned</span>
+      <h2>Lessons</h2>
+      <ul>
+        <li><b>Check exactly what the model receives.</b> My biggest accuracy jump came from fixing my input, not the model.</li>
+        <li><b>Keep rules as a baseline.</b> If AI can't beat simple rules on labelled data, it isn't ready.</li>
+        <li><b>Refusing is a feature.</b> In clinical systems, saying "not enough data" matters more than always answering.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cs-section">
+    <div class="wrap">
+      <span class="eyebrow">More case studies</span>
+      <div class="next-cases" style="margin-top: 14px;">
+        <a class="cs-card" href="ai-morning-briefing.html"><div class="cs-body"><span class="eyebrow">AI in production</span><h3>An AI morning briefing for 43 health centers</h3><span class="read-more">Read →</span></div></a>
+        <a class="cs-card" href="fhir-sync-engine.html"><div class="cs-body"><span class="eyebrow">Backend</span><h3>A FHIR sync engine, 6x faster</h3><span class="read-more">Read →</span></div></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span data-year></span> Budi Triwibowo Yuli Widhiyanto</span>
+    <a href="mailto:budi@budiwidhiyanto.com">budi@budiwidhiyanto.com</a>
+  </div>
+</footer>
+<script src="../main.js"></script>
+</body>
+</html>

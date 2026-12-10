@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case study: A FHIR sync engine, 6x faster · Budi Widhiyanto</title>
+  <meta name="description" content="Backend case study: a bidirectional FHIR sync service syncing 2,000+ clinical resources a day, 6x faster with 90% lower API cost.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="wrap nav">
+    <a class="brand" href="../index.html"><span class="brand-mark">BW</span>Budi Widhiyanto</a>
+    <button class="nav-toggle" aria-label="Menu">Menu</button>
+    <div class="nav-links">
+      <a href="../index.html#use-cases">Use cases</a>
+      <a href="../index.html#case-studies">Case studies</a>
+      <a href="../index.html#writing">Writing</a>
+      <a class="btn btn-primary btn-sm" href="../index.html#contact">Get in touch</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="cs-hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="../index.html#case-studies">Case studies</a> / Backend</div>
+      <span class="eyebrow">Backend · Integration</span>
+      <h1>A FHIR sync engine, 6x faster at a tenth of the cost</h1>
+      <p class="lead">Clinical data in SPHERES lives on two FHIR servers, HAPI FHIR and Google Cloud Healthcare API, that both need to stay current. The old sync took 30 minutes per run and made far too many API calls. I architected a new bidirectional sync service that does the same job in 5.</p>
+      <figure class="ill wide cs-ill" data-label="images/case-fhir-sync.webp"><img src="../images/case-fhir-sync.webp" alt="" onerror="this.remove()"></figure>
+
+      <dl class="meta-panel">
+        <div><dt>Client</dt><dd>OUCRU Indonesia · SPHERES</dd></div>
+        <div><dt>Industry</dt><dd>Public health</dd></div>
+        <div><dt>Country</dt><dd>Indonesia</dd></div>
+        <div><dt>Project type</dt><dd>Backend service / data sync</dd></div>
+        <div><dt>My role</dt><dd>Architect</dd></div>
+        <div><dt>Status</dt><dd>In production</dd></div>
+      </dl>
+
+      <div class="results">
+        <div class="result"><b>6x</b><span>faster: 30 minutes down to 5 per sync</span></div>
+        <div class="result"><b>−90%</b><span>FHIR API cost</span></div>
+        <div class="result"><b>2,000+</b><span>clinical resources synced every day, both directions</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-section">
+    <div class="wrap prose">
+      <span class="eyebrow">The challenge</span>
+      <h2>Two servers, one truth</h2>
+      <p>Health workers enter data through apps connected to one FHIR server, while district reporting and national exchange depend on another. Both have to agree. A slow, chatty sync meant stale data for health workers, expensive API usage, and conflicts when the same record changed on both sides.</p>
+    </div>
+  </section>
+
+  <section class="cs-section">
+    <div class="wrap prose">
+      <span class="eyebrow">What I built</span>
+      <h2>Approach</h2>
+      <ol>
+        <li><b>Clean Architecture.</b> Sync rules live in a core that knows nothing about HTTP or a particular FHIR server, so each side is an adapter and the logic is easy to test.</li>
+        <li><b>Delta-based fetch.</b> Each run asks only for what changed since the last successful sync, instead of re-reading everything.</li>
+        <li><b>Batching.</b> Writes go out in FHIR batches instead of one request per resource, which is where most of the 90% API saving came from.</li>
+        <li><b>Conflict resolution and idempotent consumers.</b> Changes on both sides are reconciled, and replaying the same change twice has no extra effect, so retries are safe.</li>
+        <li><b>Serverless deployment.</b> Runs as a Python service on Cloud Run, alongside the rest of the platform's services.</li>
+      </ol>
+      <div class="stack-list">
+        <span class="tag">Python</span><span class="tag">FHIR R4</span><span class="tag">HAPI FHIR</span><span class="tag">Google Cloud Healthcare API</span><span class="tag">Cloud Run</span><span class="tag">Clean Architecture</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-section">
+    <div class="wrap prose">
+      <span class="eyebrow">Outcome</span>
+      <h2>Fresher data, smaller bill</h2>
+      <p>Sync now finishes in about 5 minutes instead of 30, with 90% fewer API costs, while moving 2,000+ clinical resources a day in both directions. Health workers and district reports see the same data much sooner.</p>
+    </div>
+  </section>
+
+  <section class="cs-section">
+    <div class="wrap prose">
+      <span class="eyebrow">What I learned</span>
+      <h2>Lessons</h2>
+      <ul>
+        <li><b>Don't move what didn't change.</b> Delta fetching beat every other optimization.</li>
+        <li><b>Make every step safe to retry.</b> Idempotent consumers turn network failures into a non-event.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cs-section">
+    <div class="wrap">
+      <span class="eyebrow">More case studies</span>
+      <div class="next-cases" style="margin-top: 14px;">
+        <a class="cs-card" href="spheres-fhir-platform.html"><div class="cs-body"><span class="eyebrow">Interoperability</span><h3>A federated FHIR platform for maternal and neonatal health</h3><span class="read-more">Read →</span></div></a>
+        <a class="cs-card" href="medallion-data-pipeline.html"><div class="cs-body"><span class="eyebrow">Data engineering</span><h3>A 50+ dataset medallion warehouse</h3><span class="read-more">Read →</span></div></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span data-year></span> Budi Triwibowo Yuli Widhiyanto</span>
+    <a href="mailto:budi@budiwidhiyanto.com">budi@budiwidhiyanto.com</a>
+  </div>
+</footer>
+<script src="../main.js"></script>
+</body>
+</html>
