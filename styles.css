@@ -152,6 +152,7 @@ section { padding: 84px 0; }
 .uc h3 { font-size: 1.3rem; }
 .uc p { color: var(--ink-2); font-size: .95rem; flex: 1; }
 .uc .tags { margin-top: 6px; }
+.uc .read-more { margin-top: 14px; }
 
 /* Case studies */
 .cs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }

@@ -4,7 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Budi Widhiyanto · Senior Backend & AI Engineer for Health Data</title>
-  <meta name="claude:search" content="Draft personal portfolio website for a senior software and AI engineer working on FHIR health data platforms. Visitors browse use cases, case studies, open-source work and dev.to articles, then get in touch. Clean off-white layout with dark metric bands, in the style of a product use-case page.">
   <meta name="description" content="Senior Backend & AI Engineer. Data-intensive backend systems for healthcare and fintech, FHIR R4 interoperability at national scale, and AI measured against labelled data. Founding engineer of SPHERES, serving 50,000+ patients in Indonesia.">
   <meta property="og:title" content="Budi Widhiyanto · Health Data Platforms & Clinical AI">
   <meta property="og:description" content="FHIR R4, HL7, healthcare data pipelines, analytics and AI. Case studies from real public health deployments.">
@@ -139,54 +138,63 @@
           <h3>One FHIR layer for 80+ facilities</h3>
           <p>Federated FHIR R4 platform for two districts, aligned with SatuSehat, converting data from 15+ health information systems into standard resources.</p>
           <div class="tags"><span class="tag">FHIR R4</span><span class="tag">HAPI FHIR</span><span class="tag">Cloud Healthcare API</span></div>
+          <a class="read-more" href="case-studies/spheres-fhir-platform.html">Read case study →</a>
         </article>
         <article class="uc">
           <span class="eyebrow">Backend</span>
           <h3>FHIR sync, 6x faster at 10% of the cost</h3>
           <p>Bidirectional sync of 2,000+ clinical resources a day between two FHIR servers, using batching, conflict resolution and delta-based fetching.</p>
           <div class="tags"><span class="tag">Python</span><span class="tag">Clean Architecture</span><span class="tag">Cloud Run</span></div>
+          <a class="read-more" href="case-studies/fhir-sync-engine.html">Read case study →</a>
         </article>
         <article class="uc">
           <span class="eyebrow">Terminology</span>
-          <h3>35+ government systems, one vocabulary</h3>
+          <h3>Codes from 35+ government systems, one vocabulary</h3>
           <p>Terminology mapping covering 475+ LOINC, 200+ SNOMED CT and 180+ ICD-10 codes, so data from different systems means the same thing.</p>
           <div class="tags"><span class="tag">LOINC</span><span class="tag">SNOMED CT</span><span class="tag">ICD-10</span></div>
+          <a class="read-more" href="case-studies/spheres-fhir-platform.html">Read case study →</a>
         </article>
         <article class="uc">
           <span class="eyebrow">Data engineering</span>
           <h3>A 50+ dataset medallion warehouse</h3>
           <p>Raw, cleaned and standardized layers in BigQuery, fed by 15+ systems, so data quality is fixed once before FHIR and analytics.</p>
           <div class="tags"><span class="tag">BigQuery</span><span class="tag">Cloud Run</span><span class="tag">SQL</span></div>
+          <a class="read-more" href="case-studies/medallion-data-pipeline.html">Read case study →</a>
         </article>
         <article class="uc">
           <span class="eyebrow">Cloud cost</span>
           <h3>Cloud spend down 79% in six weeks</h3>
           <p>From Rp 16.6M to Rp 3.5M a day: BigQuery query fixes, on-demand pricing, 44 Cloud Run services right-sized, and dead jobs removed.</p>
           <div class="tags"><span class="tag">GCP</span><span class="tag">BigQuery</span><span class="tag">FinOps</span></div>
+          <a class="read-more" href="case-studies/gcp-cost-optimization.html">Read case study →</a>
         </article>
         <article class="uc">
           <span class="eyebrow">Clinical AI</span>
           <h3>AI you can measure</h3>
-          <p>A decision layer at 94% notifiable-disease detection, and a RAG system with 95.7% citation accuracy that refuses to guess.</p>
+          <p>A decision layer at 94% notifiable-disease detection (29 of 31 synthetic cases, vs 68% for rules), and a RAG system with 95.7% citation accuracy on 52 questions that refuses to guess.</p>
           <div class="tags"><span class="tag">LLM</span><span class="tag">RAG</span><span class="tag">pgvector</span></div>
+          <a class="read-more" href="case-studies/ai-on-fhir.html">Read case study →</a>
         </article>
         <article class="uc">
           <span class="eyebrow">AI in production</span>
           <h3>Briefings for 43 facility heads before 07:00</h3>
           <p>Gemini Vision reads facility dashboards and sends each head a WhatsApp summary, later moved to an Indonesia-hosted LLM for data residency.</p>
           <div class="tags"><span class="tag">LLM</span><span class="tag">Playwright</span><span class="tag">Automation</span></div>
+          <a class="read-more" href="case-studies/ai-morning-briefing.html">Read case study →</a>
         </article>
         <article class="uc">
           <span class="eyebrow">Full-stack product</span>
           <h3>A full pregnancy history in one view</h3>
           <p>Web app for midwives: search by national ID, see every visit and trend, with role-based login and an access audit trail.</p>
           <div class="tags"><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">Keycloak</span></div>
+          <a class="read-more" href="case-studies/maternal-history-dashboard.html">Read case study →</a>
         </article>
         <article class="uc">
           <span class="eyebrow">Legacy integration</span>
           <h3>HL7 v2 to FHIR, 274 tests</h3>
           <p>Open-source maternity pipeline with Mirth Connect, FastAPI and HAPI FHIR, AU and EU profiles, 90% coverage, tests under 10 seconds.</p>
           <div class="tags"><span class="tag">HL7 v2</span><span class="tag">Mirth Connect</span><span class="tag">FastAPI</span></div>
+          <a class="read-more" href="https://github.com/budityw23/maternity-hl7-to-fhir-pipeline" target="_blank" rel="noopener">View on GitHub →</a>
         </article>
       </div>
     </div>
@@ -287,7 +295,7 @@
         <div class="os-item">
           <div>
             <h3>fhir-rag</h3>
-            <p>Grounded clinical Q&A over FHIR R4 records with hybrid search and resource-level citations. 97.1% retrieval recall, 95.7% citation accuracy, and it refuses when the data can't support an answer.</p>
+            <p>Grounded clinical Q&A over FHIR R4 records with hybrid search and resource-level citations. 97.1% retrieval recall and 95.7% citation accuracy on 52 questions, and it refuses when the data can't support an answer.</p>
             <div class="tags"><span class="tag">RAG</span><span class="tag">pgvector</span><span class="tag">FastAPI</span></div>
           </div>
           <a class="btn btn-ghost btn-sm" href="https://github.com/budityw23/fhir-rag" target="_blank" rel="noopener">View repo</a>
@@ -319,7 +327,7 @@
       <div class="section-head">
         <span class="eyebrow">Writing</span>
         <h2>Notes from building health data systems</h2>
-        <p>26 articles on dev.to about FHIR, AI, backend design and cloud costs. The latest load automatically.</p>
+        <p>26 articles on dev.to about FHIR, AI, backend design and cloud costs. The six most recent load automatically.</p>
       </div>
       <div class="post-grid" id="post-grid">
         <!-- Fallback cards: shown only if the dev.to API can't be reached -->
@@ -343,7 +351,7 @@
         </a>
         <a class="post" href="https://dev.to/budiwidhiyanto/our-gcp-daily-cost-dropped-80-in-six-weeks-here-is-every-change-we-made-3p20" target="_blank" rel="noopener">
           <time>Jul 2026 · 12 min</time>
-          <h3>Our GCP daily cost dropped 80% in six weeks</h3>
+          <h3>Our GCP daily cost dropped 79% in six weeks</h3>
           <p>Every change we made to BigQuery, Cloud Run and Secret Manager.</p>
           <div class="tags"><span class="tag">#gcp</span><span class="tag">#bigquery</span></div>
         </a>
